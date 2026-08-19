@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>七夕快乐 · 鹊桥相会</title>
+    <meta
+      name="description"
+      content="2026 七夕情人节活动：星河许愿、鹊桥相会，把这一夜的思念写进银河。"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>鹊</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="milky-way" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#hero">七夕 · 鹊桥</a>
+      <nav>
+        <a href="#legend">传说</a>
+        <a href="#bridge">相会</a>
+        <a href="#wish">许愿</a>
+        <a href="#letter">寄语</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <p class="eyebrow">农历七月初七 · 2026年8月19日</p>
+        <h1>七夕快乐</h1>
+        <p class="lead">银河两岸，只为这一夜相逢。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#bridge">为我架一座鹊桥</a>
+          <a class="btn ghost" href="#wish">去星河许愿</a>
+        </div>
+        <div class="lovers" aria-hidden="true">
+          <div class="star-being left" id="zhinu">
+            <span class="pulse"></span>
+            <span class="label">织女</span>
+          </div>
+          <div class="star-being right" id="niulang">
+            <span class="pulse"></span>
+            <span class="label">牛郎</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="legend" class="panel">
+        <div class="panel-inner">
+          <p class="eyebrow">七夕由来</p>
+          <h2>一年一度的星河之约</h2>
+          <div class="story-grid">
+            <article>
+              <h3>织女</h3>
+              <p>
+                天帝的孙女织女，日夜织出云锦天衣。她向往人间烟火，悄悄下凡，遇见了放牛的牛郎。
+              </p>
+            </article>
+            <article>
+              <h3>牛郎</h3>
+              <p>
+                忠厚的牛郎以老牛为伴。两人结为夫妻，男耕女织，日子清苦却安稳，还有了一双儿女。
+              </p>
+            </article>
+            <article>
+              <h3>鹊桥</h3>
+              <p>
+                天帝震怒，以银河隔开两人。每岁七夕，喜鹊感其至诚，飞来搭桥，让他们在星河上相会一夜。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="bridge" class="panel bridge-panel">
+        <div class="panel-inner">
+          <p class="eyebrow">互动活动</p>
+          <h2>点亮鹊桥</h2>
+          <p class="hint">点击下方按钮，召来喜鹊，为牛郎织女架起今夜的桥。</p>
+          <button class="btn primary" id="summon-bridge" type="button">
+            召鹊搭桥
+          </button>
+          <p class="bridge-status" id="bridge-status" role="status"></p>
+          <div class="bridge-stage" id="bridge-stage">
+            <div class="river"></div>
+            <div class="bridge-glow" id="bridge-glow"></div>
+            <div class="magpies" id="magpies"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="wish" class="panel">
+        <div class="panel-inner">
+          <p class="eyebrow">星河许愿</p>
+          <h2>把心事托付给今夜</h2>
+          <form id="wish-form" class="wish-form">
+            <label>
+              你的名字
+              <input id="wish-name" name="name" maxlength="16" placeholder="阿织" required />
+            </label>
+            <label>
+              这一夜的愿望
+              <textarea
+                id="wish-text"
+                name="wish"
+                maxlength="80"
+                placeholder="愿所念之人，隔河亦能相见。"
+                required
+              ></textarea>
+            </label>
+            <button class="btn primary" type="submit">放一盏星灯</button>
+          </form>
+          <ul class="wish-wall" id="wish-wall" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <section id="letter" class="panel letter-panel">
+        <div class="panel-inner">
+          <p class="eyebrow">七夕寄语</p>
+          <h2>写一张星河贺卡</h2>
+          <form id="letter-form" class="letter-form">
+            <label>
+              致
+              <input id="to-name" maxlength="16" placeholder="你心里的那个人" required />
+            </label>
+            <label>
+              从
+              <input id="from-name" maxlength="16" placeholder="我" required />
+            </label>
+            <label>
+              想说的话
+              <textarea
+                id="letter-body"
+                maxlength="120"
+                placeholder="银河再阔，也拦不住今晚想见你。"
+                required
+              ></textarea>
+            </label>
+            <button class="btn primary" type="submit">生成贺卡</button>
+          </form>
+          <figure class="card" id="love-card" hidden>
+            <p class="card-date">农历七月初七</p>
+            <h3 id="card-to"></h3>
+            <blockquote id="card-message"></blockquote>
+            <figcaption id="card-from"></figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>七月七日长生殿，夜半无人私语时。</p>
+      <p class="fine">2026 七夕情人节活动 · 鹊桥相会</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
